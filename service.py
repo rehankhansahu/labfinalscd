@@ -24,7 +24,7 @@ class EventService:
         Raises RegistrationError for an empty title or a capacity below 1.
         """
         title = clean_text(title, "Event title")
-        if not isinstance(capacity, int) or capacity < 1:
+        if type(capacity) is not int or capacity < 1:
             raise RegistrationError("Capacity must be a whole number above 0.")
         event = Event(self._next_id, title, capacity)
         self._events[event.event_id] = event
