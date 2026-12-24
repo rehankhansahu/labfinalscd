@@ -4,11 +4,14 @@
 def clean_text(value, label):
     """Return value without extra spaces.
 
-    Raises RegistrationError if value is not text or is empty.
+    Raises RegistrationError if value is not text is empty, too long or unprintable.
     """
     if not isinstance(value, str) or not value.strip():
         raise RegistrationError(f"{label} cannot be empty.")
-    return " ".join(value.split())
+    text = " ".join(value.split())
+    if len(text) > 100 or not text.isprintable():
+        raise RegistrationError(f"{label} is too long or has invalid characters.")
+    return text
 
 
 class EventService:
